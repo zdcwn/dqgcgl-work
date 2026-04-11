@@ -9,7 +9,34 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play 时序修复师：电力纪元.</tw-noscript></noscript></tw-story>
-<tw-storydata name="时序修复师：电力纪元" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="655CB960-7DF2-49E4-A9E7-0F5FBFB169D6" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-passage {
+<tw-storydata name="时序修复师：电力纪元" startnode="1" creator="Twine" creator-version="2.11.1" format="Harlowe" format-version="3.3.9" ifid="655CB960-7DF2-49E4-A9E7-0F5FBFB169D6" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* 1. 彻底隐藏所有宏的占位框（核心） */
+tw-macro, .tw-macro, [data-macro] {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  line-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* 2. 消除代码块的默认留白 */
+tw-expression, .tw-expression {
+  display: inline !important;
+  line-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 3. 覆盖页面所有容器，彻底消除多余空白 */
+tw-passage > *:not(p):not(div) {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* 4. 保留你原有的全屏样式（已合并，无需修改） */
+tw-passage {
   margin: 0;
   padding: 0;
 }
@@ -18,7 +45,6 @@ html, body {
   padding: 0;
   height: 100%;
 }
-
 tw-story {
   display: block;
   min-height: 100vh;
@@ -27,12 +53,17 @@ tw-story {
   box-sizing: border-box;
   background-attachment: fixed;
 }
-
 html {
   background: var(--page-bg, black);
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="150,275" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Start" tags="" position="150,275" size="100,100">{
+&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
 (enchant: ?page, (background: black))
 (enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))
+(set: $current_year to 1888)
+(set: $current_side to &quot;none&quot;)
+(set: $pr_choice to &quot;none&quot;)
+}
+
 {
 (text-style: &quot;fidget&quot;)[&gt; SYSTEM BOOT...]&lt;br&gt;
 (live: 1s)[
@@ -55,7 +86,7 @@ html {
 
       &gt; 正在呼叫最近的可用人员......&lt;br&gt;
       &gt; 搜索中......&lt;br&gt;
-      &gt; 找到：**实习生工位-07**（就是你）
+      &gt; 找到：**实习生工位-07**（就是你）&lt;br&gt;
 
       [[接起通讯-&gt;局长录像]]
     ]
@@ -68,8 +99,8 @@ html {
 (set: $innovation_points to 0)
 (set: $ethics_score to 50)
 (set: $current_year to 2080)
-(set: $chapter to 0)</tw-passagedata><tw-passagedata pid="3" name="局长录像" tags="" position="300,275" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, black, 1, (rgb: 10, 10, 30))))
-(enchant: ?page, (text-colour: (hsl: 200, 0.8, 0.7)))
+(set: $chapter to 0)</tw-passagedata><tw-passagedata pid="3" name="局长录像" tags="" position="300,275" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, black, 1, (rgb: 10, 10, 30))))
+(enchant: ?page, (text-colour: (hsl: 200, 0.8, 0.7)))}
 
 (text-style: &quot;blur&quot;)[
   ████ 全息录像 ████
@@ -107,8 +138,8 @@ html {
   &quot;不过在出发之前，我需要知道该怎么称呼你。在时间线里喊&#39;喂&#39;会引起至少三个历史人物回头。&quot;
 
   [[告诉A.M.P.你的名字-&gt;输入名字]]
-]</tw-passagedata><tw-passagedata pid="4" name="输入名字" tags="" position="450,275" size="100,100">(enchant: ?page, (background: black))
-(enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))
+]</tw-passagedata><tw-passagedata pid="4" name="输入名字" tags="" position="450,275" size="100,100">{(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))}
 
 &gt; A.M.P. 身份登记系统
 &gt; 请输入修复师代号：
@@ -129,8 +160,8 @@ html {
   &quot;现在，选择你的修复工具包。这会决定你在历史现场的行动风格。&quot;
 
   [[前往装备室-&gt;选择工具]]
-]</tw-passagedata><tw-passagedata pid="5" name="选择工具" tags="" position="600,275" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 20), 1, (rgb: 15, 15, 40))))
-(enchant: ?page, (text-colour: white))
+]</tw-passagedata><tw-passagedata pid="5" name="选择工具" tags="" position="600,275" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 20), 1, (rgb: 15, 15, 40))))
+(enchant: ?page, (text-colour: white))}
 
 两个装备箱的全息模型在你面前缓缓旋转。
 
@@ -173,8 +204,8 @@ html {
   (set: $tool_choice to &quot;coil&quot;)
   (set: $safety_first to false)
   (goto: &quot;工具确认-线圈&quot;)
-]</tw-passagedata><tw-passagedata pid="6" name="工具确认-手套" tags="" position="500,400" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 0, 10, 30), 1, (rgb: 0, 30, 60))))
-(enchant: ?page, (text-colour: (hsl: 200, 0.9, 0.8)))
+]</tw-passagedata><tw-passagedata pid="6" name="工具确认-手套" tags="" position="500,400" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 0, 10, 30), 1, (rgb: 0, 30, 60))))
+(enchant: ?page, (text-colour: (hsl: 200, 0.9, 0.8)))}
 
 你拿起了绝缘手套。
 
@@ -208,8 +239,8 @@ html {
 
 &quot;如果他失败了，人类要再花五十年才能理解电的本质。准备好了吗？&quot;
 
-[[启动时空跳跃-&gt;节点1-1752]]</tw-passagedata><tw-passagedata pid="7" name="节点1-1752" tags="" position="550,550" size="100,100">(enchant: ?page, (background: black))
-(enchant: ?page, (text-colour: white))
+[[启动时空跳跃-&gt;节点1-1752]]</tw-passagedata><tw-passagedata pid="7" name="节点1-1752" tags="" position="1075,250" size="100,100">{(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: white))}
 
 (text-style: &quot;rumble&quot;)[
   时空跳跃完成。
@@ -228,8 +259,8 @@ html {
 **[ 第一章：静电迷雾 · 即将开始 ]**
 
 (text-colour: gray)[（序章结束）]
-[[进入第一章-&gt;1752]]</tw-passagedata><tw-passagedata pid="8" name="工具确认-线圈" tags="" position="625,400" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 0), 1, (rgb: 40, 30, 5))))
-(enchant: ?page, (text-colour: (hsl: 45, 1, 0.8)))
+[[第一章-&gt;1752]]</tw-passagedata><tw-passagedata pid="8" name="工具确认-线圈" tags="" position="625,400" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 0), 1, (rgb: 40, 30, 5))))
+(enchant: ?page, (text-colour: (hsl: 45, 1, 0.8)))}
 
 你拿起了超导线圈。
 
@@ -265,9 +296,9 @@ html {
 
 &quot;准备好了吗？&quot;
 
-[[启动时空跳跃-&gt;节点1-1752]]</tw-passagedata><tw-passagedata pid="9" name="1752" tags="" position="550,675" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,25,20)&#39;)&lt;/script&gt;
+[[启动时空跳跃-&gt;节点1-1752]]</tw-passagedata><tw-passagedata pid="9" name="1752" tags="" position="1075,375" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,25,20)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 冰冷的雨砸在你脸上。远处天际有闪电劈下，几秒后雷声才隆隆滚来。空气中弥漫着泥土和臭氧的气味——雷暴将至的味道。
 
 脚下是泥泞的石板路。两旁是低矮的砖房，窗户里透出昏黄的烛光。一辆马车溅着泥水从你身边驶过。
@@ -279,8 +310,8 @@ html {
 
 &quot;目标人物：**本杰明·富兰克林**。此刻他应该在附近准备他的风筝实验。我们得找到他。&quot;
 
-[[观察周围环境-&gt;1752-街头]]</tw-passagedata><tw-passagedata pid="10" name="1752-街头" tags="" position="550,800" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+[[观察周围环境-&gt;1752-街头]]</tw-passagedata><tw-passagedata pid="10" name="1752-街头" tags="" position="1075,500" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 
 你环顾四周。
 
@@ -306,8 +337,8 @@ html {
 &quot;那个扛风筝的人身上也有微弱的电磁特征......他口袋里可能有金属钥匙。那就是富兰克林。&quot;
 
 [[跟着电磁信号走过去-&gt;1752-磁场感应]]
-]</tw-passagedata><tw-passagedata pid="11" name="1752-安全观察" tags="" position="487.5,925" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+]</tw-passagedata><tw-passagedata pid="11" name="1752-安全观察" tags="" position="1025,625" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 
 你压低身子，躲在一棵橡树后面观察。
 
@@ -322,8 +353,8 @@ html {
 
 &quot;但富兰克林的真正目的不是引雷——他只需要证明雷雨云携带电荷。只要麻绳被雨淋湿后能让绑着的丝带竖起来，就够了。&quot;
 
-[[走过去搭话-&gt;1752-富兰克林]]</tw-passagedata><tw-passagedata pid="12" name="1752-磁场感应" tags="" position="612.5,925" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+[[走过去搭话-&gt;1752-富兰克林]]</tw-passagedata><tw-passagedata pid="12" name="1752-磁场感应" tags="" position="1125,625" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 
 你跟着线圈的信号走进巷子。
 
@@ -338,8 +369,8 @@ html {
 
 &quot;这个想法在当时是疯狂的——大多数人认为雷电是上帝的愤怒。&quot;
 
-[[走过去搭话-&gt;1752-富兰克林]]</tw-passagedata><tw-passagedata pid="13" name="1752-富兰克林" tags="" position="487.5,1050" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+[[走过去搭话-&gt;1752-富兰克林]]</tw-passagedata><tw-passagedata pid="13" name="1752-富兰克林" tags="" position="1000,750" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 25, 20), 1, (rgb: 50, 45, 35))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 
 你走上前去。雨水顺着你的脸往下淌。
 
@@ -361,8 +392,8 @@ html {
 **A.M.P.**（只有你听得到）：
 &quot;$player_name，注意——时间线断裂点就要出现了。准备好。&quot;
 
-[[继续观察-&gt;1752-风筝断线]]</tw-passagedata><tw-passagedata pid="14" name="1752-风筝断线" tags="" position="487.5,1175" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 15), 1, (rgb: 40, 30, 25))))
-(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))
+[[继续观察-&gt;1752-风筝断线]]</tw-passagedata><tw-passagedata pid="14" name="1752-风筝断线" tags="" position="1000,875" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 15), 1, (rgb: 40, 30, 25))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.3, 0.8)))}
 
 威廉把风筝抛向天空。
 
@@ -396,8 +427,8 @@ html {
 
 &quot;杂货铺就在附近。你有三种选择。&quot;
 
-[[去杂货铺找材料-&gt;1752-选材料]]</tw-passagedata><tw-passagedata pid="15" name="1752-选材料" tags="" position="500,1300" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+[[去杂货铺找材料-&gt;1752-选材料]]</tw-passagedata><tw-passagedata pid="15" name="1752-选材料" tags="" position="1025,1000" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 你跑进杂货铺。老板已经躲到柜台后面避雷了，没人管你。
 
@@ -448,8 +479,8 @@ html {
 (link: &quot;🟡 拿湿麻绳&quot;)[
   (set: $wire_choice to &quot;rope&quot;)
   (goto: &quot;1752-湿绳&quot;)
-]</tw-passagedata><tw-passagedata pid="16" name="1752-铜线" tags="" position="650,1200" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+]</tw-passagedata><tw-passagedata pid="16" name="1752-铜线" tags="" position="1175,900" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 你抓起那卷铜线。入手冰凉，表面的氧化铜粉末沾了你一手绿。
 
@@ -467,8 +498,8 @@ html {
 
 &quot;好。现在我们需要找一个地方重新放飞。&quot;
 
-[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="17" name="1752-选地点" tags="" position="900,1275" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 15), 1, (rgb: 40, 30, 25))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="17" name="1752-选地点" tags="" position="1400,975" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 15), 1, (rgb: 40, 30, 25))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 雨势更大了。闪电的间隔越来越短——雷暴中心正在靠近。
 
@@ -518,8 +549,8 @@ html {
 (link: &quot;🏠 去棚屋里&quot;)[
   (set: $location_choice to &quot;shed&quot;)
   (goto: &quot;1752-实验&quot;)
-]</tw-passagedata><tw-passagedata pid="18" name="1752-铁丝" tags="" position="650,1325" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+]</tw-passagedata><tw-passagedata pid="18" name="1752-铁丝" tags="" position="1175,1025" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 你拽下几根铁丝，它们又硬又沉，弯成弧形才能勉强绕起来。
 
@@ -535,8 +566,8 @@ html {
 
 &quot;现在——找一个地方放飞。&quot;
 
-[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="19" name="1752-湿绳" tags="" position="650,1450" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="19" name="1752-湿绳" tags="" position="1175,1150" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 20, 15), 1, (rgb: 45, 35, 25))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 你抱起那卷麻绳。已经被店里漏进来的雨水浸得半湿了——刚好。
 
@@ -555,8 +586,8 @@ html {
 
 &quot;现在——找一个地方放飞。&quot;
 
-[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="20" name="1752-实验" tags="" position="850,1450" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 35, 25, 20))))
-(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))
+[[选择实验地点-&gt;1752-选地点]]</tw-passagedata><tw-passagedata pid="20" name="1752-实验" tags="" position="1375,1150" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 35, 25, 20))))
+(enchant: ?page, (text-colour: (hsl: 35, 0.4, 0.8)))}
 
 风筝再次升空。
 
@@ -594,9 +625,9 @@ html {
 (else:)[
   (goto: &quot;1752-失败&quot;)
 ]
-}</tw-passagedata><tw-passagedata pid="21" name="1752-成功" tags="" position="1175,1450" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 50, 40, 20))))
+}</tw-passagedata><tw-passagedata pid="21" name="1752-成功" tags="" position="1700,1150" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 50, 40, 20))))
 (enchant: ?page, (text-colour: (hsl: 45, 0.8, 0.8)))
-(set: $innovation_points to it + 1)
+(set: $innovation_points to it + 1)}
 
 富兰克林突然倒吸一口气。
 
@@ -669,8 +700,8 @@ html {
 
 &quot;但时间线显示，他的实验记录被人撕毁了。我们得赶过去。&quot;
 
-[[启动时空跳跃：1831年-&gt;节点2-1831]]</tw-passagedata><tw-passagedata pid="22" name="节点2-1831" tags="" position="1375,1450" size="100,100">(enchant: ?page, (background: black))
-(enchant: ?page, (text-colour: white))
+[[启动时空跳跃：1831年-&gt;节点2-1831]]</tw-passagedata><tw-passagedata pid="22" name="节点2-1831" tags="" position="1875,250" size="100,100">{(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: white))}
 
 (text-style: &quot;rumble&quot;)[时空跳跃完成。]
 
@@ -685,8 +716,8 @@ html {
 **[ 第二章：磁场的低语 · 即将开始 ]**
 
 (text-colour: gray)[（第一章结束）]
-[[观察周围环境-&gt;1831]]</tw-passagedata><tw-passagedata pid="23" name="1752-失败" tags="" position="1025,1450" size="100,100">(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 30, 20, 15))))
-(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))
+[[观察周围环境-&gt;1831]]</tw-passagedata><tw-passagedata pid="23" name="1752-失败" tags="" position="1550,1150" size="100,100">{(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 10), 1, (rgb: 30, 20, 15))))
+(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))}
 
 风筝挣扎着飞了起来......然后一头栽了下来。
 
@@ -708,12 +739,12 @@ html {
 
 (text-style: &quot;fidget&quot;)[⏪ 时间回溯中......]
 
-[[重新选择材料-&gt;1752-选材料]]</tw-passagedata><tw-passagedata pid="24" name="1831" tags="" position="1375,1575" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(35,20,10)&#39;)&lt;/script&gt;
+[[重新选择材料-&gt;1752-选材料]]</tw-passagedata><tw-passagedata pid="24" name="1831" tags="" position="2025,250" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(35,20,10)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 35, 20, 10), 1, (rgb: 55, 35, 15))))
 (enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
 (set: $current_year to 1831)
 (set: $notebook_correct to false)
-(set: $apparatus_choice to &quot;none&quot;)
+(set: $apparatus_choice to &quot;none&quot;)}
 
 你站在一条长长的走廊里。两侧墙上挂着油画——穿礼服的老绅士们用严肃的表情盯着你。走廊尽头有一扇厚重的橡木门，门上挂着一块铜牌。
 
@@ -725,9 +756,9 @@ html {
 &quot;问题是：时间线显示他的实验笔记被撕毁了。没有笔记，就没有记录，后人就无法复现他的发现。&quot;
 
 [[走向那扇门-&gt;1831-皇家学院]]
-</tw-passagedata><tw-passagedata pid="25" name="1831-皇家学院" tags="" position="1375,1700" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(35,20,10)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="25" name="1831-皇家学院" tags="" position="2175,250" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(35,20,10)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 35, 20, 10), 1, (rgb: 55, 35, 15))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 你走近那扇门。铜牌上刻着：
 
@@ -748,9 +779,9 @@ html {
 &quot;穿黑衣服的人——时间线干扰者。他撕走了法拉第的笔记。我们得进去看看还剩下什么。&quot;
 
 [[推门进入实验室-&gt;1831-实验室]]
-</tw-passagedata><tw-passagedata pid="26" name="1831-实验室" tags="" position="1375,1825" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="26" name="1831-实验室" tags="" position="2175,375" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 你推开门，走下一段狭窄的石阶。
 
@@ -778,9 +809,9 @@ html {
 (if: $safety_first is false)[
 [[用线圈扫描实验室-&gt;1831-磁场视角]]
 ]
-</tw-passagedata><tw-passagedata pid="27" name="1831-安全视角" tags="" position="1312.5,1950" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="27" name="1831-安全视角" tags="" position="2100,500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 你靠近石桌，手套上的传感器开始扫描。
 
@@ -799,9 +830,9 @@ html {
 &quot;但现在的问题是：他的笔记被撕走了一部分。没有完整记录，他可能会遗漏关键的实验步骤。&quot;
 
 [[看看剩下的笔记-&gt;1831-笔记残页]]
-</tw-passagedata><tw-passagedata pid="28" name="1831-磁场视角" tags="" position="1437.5,1950" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="28" name="1831-磁场视角" tags="" position="2225,500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 你举起超导线圈，对准实验桌。
 
@@ -817,9 +848,9 @@ html {
 &quot;但那是后话。眼下，法拉第的笔记被撕了。我们得帮他补回来。&quot;
 
 [[看看剩下的笔记-&gt;1831-笔记残页]]
-</tw-passagedata><tw-passagedata pid="29" name="1831-笔记残页" tags="" position="1312.5,2075" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="29" name="1831-笔记残页" tags="" position="2100,625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 法拉第把桌上的碎纸片推到你面前。
 
@@ -860,9 +891,9 @@ html {
   (set: $notebook_correct to false)
   (goto: &quot;1831-拼错&quot;)
 ]
-</tw-passagedata><tw-passagedata pid="30" name="1831-拼对" tags="" position="1300,2200" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="30" name="1831-拼对" tags="" position="2100,750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 法拉第的眼睛亮了。
 
@@ -882,9 +913,9 @@ html {
 
 [[帮法拉第准备实验-&gt;1831-选装置]]
 
-</tw-passagedata><tw-passagedata pid="31" name="1831-选装置" tags="" position="1300,2325" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="31" name="1831-选装置" tags="" position="2100,875" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))
+(enchant: ?page, (text-colour: (hsl: 30, 0.5, 0.8)))}
 
 法拉第把三套实验装置摆在桌上：
 
@@ -937,9 +968,9 @@ html {
   (set: $apparatus_choice to &quot;static&quot;)
   (goto: &quot;1831-失败&quot;)
 ]
-</tw-passagedata><tw-passagedata pid="32" name="1831-拼错" tags="" position="1425,2200" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="32" name="1831-拼错" tags="" position="2225,750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))
+(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))}
 
 法拉第歪着头看了你一会儿。
 
@@ -960,10 +991,10 @@ html {
 &quot;关键词是**变化**。再看一遍碎片，重新拼合。&quot;
 
 [[重新拼合碎片-&gt;1831-笔记残页]]
-</tw-passagedata><tw-passagedata pid="33" name="1831-成功" tags="" position="1300,2450" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(40,25,5)&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="33" name="1831-成功" tags="" position="2100,1000" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(40,25,5)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 40, 25, 5), 1, (rgb: 60, 40, 10))))
 (enchant: ?page, (text-colour: (hsl: 40, 0.8, 0.8)))
-(set: $innovation_points to it + 1)
+(set: $innovation_points to it + 1)}
 
 法拉第拿起装置A，深吸一口气。
 
@@ -1023,9 +1054,9 @@ html {
 &quot;这一次你不只是观察者，$player_name。你得选边站。&quot;
 
 [[启动时空跳跃：1888年-&gt;节点3-1888]]
-</tw-passagedata><tw-passagedata pid="34" name="节点3-1888" tags="" position="1300,2575" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
+</tw-passagedata><tw-passagedata pid="34" name="节点3-1888" tags="" position="2100,1125" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
 (enchant: ?page, (background: black))
-(enchant: ?page, (text-colour: white))
+(enchant: ?page, (text-colour: white))}
 
 (text-style: &quot;rumble&quot;)[时空跳跃完成。]
 
@@ -1045,9 +1076,9 @@ html {
 **[ 第三章：电流战争 · 即将开始 ]**
 
 (text-colour: gray)[（第二章结束）]
-</tw-passagedata><tw-passagedata pid="35" name="1831-失败" tags="" position="1425,2450" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
+[[第三章-&gt;1888]]</tw-passagedata><tw-passagedata pid="35" name="1831-失败" tags="" position="2225,1000" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(30,18,8)&#39;)&lt;/script&gt;
 (enchant: ?page, (background: (gradient: 0, 0, (rgb: 30, 18, 8), 1, (rgb: 50, 30, 12))))
-(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))
+(enchant: ?page, (text-colour: (hsl: 0, 0.3, 0.7)))}
 
 法拉第按照你的建议搭好装置，注视着检流计。
 
@@ -1084,6 +1115,1645 @@ html {
 (text-style: &quot;fidget&quot;)[⏪ 重新选择装置......]
 
 [[重新选择装置-&gt;1831-选装置]]
+</tw-passagedata><tw-passagedata pid="36" name="1888" tags="" position="2100,1250" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(20,15,25)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 25), 1, (rgb: 40, 30, 50))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))
+(set: $current_year to 1888)
+(set: $current_side to &quot;none&quot;)
+(set: $pr_choice to &quot;none&quot;)}
+
+**A.M.P.**（耳机里）：
+&quot;$player_name，欢迎来到电流战争的最前线。&quot;
+
+&quot;左边那个矮个子——**托马斯·爱迪生**。发明大王，直流电系统的创建者。他的公司已经在纽约建了世界上第一座商用发电站。&quot;
+
+&quot;右边那个高个子——**尼古拉·特斯拉**。天才发明家，交流电系统的设计者。他身后站着的那个蓄胡子的商人是**乔治·威斯汀豪斯**，特斯拉的投资人。&quot;
+
+&quot;他们在吵什么？很简单——世博会的照明合同。谁赢了这个合同，谁的电力系统就是未来的标准。&quot;
+
+[[走近听他们在说什么-&gt;1888-对峙]]
+</tw-passagedata><tw-passagedata pid="37" name="1888-对峙" tags="" position="2100,1375" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(20,15,25)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 25), 1, (rgb: 40, 30, 50))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你走近那两群人。他们的争吵声越来越清晰。
+
+**爱迪生**（指着特斯拉，声音洪亮）：
+&quot;你的交流电是杀人的电！上个月纽约有个工人碰到了交流电线，当场就死了！你想让整座城市的人都暴露在这种危险之下？&quot;
+
+**特斯拉**（冷冷地，带着塞尔维亚口音）：
+&quot;爱迪生先生，你的直流电发电站每两公里就要建一座。纽约那么大的城市你打算建多少座？一百座？两百座？谁来付钱？&quot;
+
+**威斯汀豪斯**（商人语气，圆滑但坚定）：
+&quot;先生们，数字说明一切。爱迪生先生的报价是每盏灯18美元。我们的交流电系统——每盏灯6美元。博览会需要十万盏灯。你们自己算算差多少。&quot;
+
+**爱迪生**（脸涨红）：
+&quot;你可以便宜，但你能保证安全吗？！&quot;
+
+场面一度非常紧张。
+
+**A.M.P.**：
+&quot;$player_name，时间线断裂点就在这里。在正常历史中，威斯汀豪斯赢得了世博会合同，交流电从此成为主流。但时间线被干扰了——现在双方陷入僵局，谁都无法说服对方。&quot;
+
+&quot;你需要以威斯汀豪斯工程师的身份介入。但这不是简单的&#39;交流电对、直流电错&#39;——两种系统各有优劣。你的任务是理解这些优劣，然后做出工程决策。&quot;
+
+[[以工程师身份加入讨论-&gt;1888-工程分析]]
+</tw-passagedata><tw-passagedata pid="38" name="1888-工程分析" tags="" position="2100,1500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(20,15,25)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 25), 1, (rgb: 40, 30, 50))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你走上前，自称是威斯汀豪斯新请来的工程顾问。威斯汀豪斯看了你的&quot;装备&quot;一眼，决定配合你。爱迪生则用怀疑的眼光打量着你。
+
+**A.M.P.**：
+&quot;在你做选择之前，$player_name，你需要理解两种系统的核心区别。这不是一道对错题——这是一道**工程权衡题**。&quot;
+
+---
+
+**📖 技术对比档案：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**直流电系统（爱迪生）**
+- 电压恒定，方向不变
+- 优点：稳定、安全（低压直流不易触电）、适合电池供电
+- 致命缺点：**无法远距离输电**。电压低，线路损耗极大。每2公里就需要一座发电站
+- 输电损耗：约 30%（短距离）
+
+**交流电系统（特斯拉/威斯汀豪斯）**
+- 电压和方向周期性变化（50/60Hz）
+- 优点：可以用**变压器**升压/降压，实现远距离输电。一座发电站覆盖整座城市
+- 缺点：高压交流电危险，触电致死率高。当时缺乏安全标准
+- 输电损耗：约 5%（远距离高压）
+]
+
+---
+
+**A.M.P.**：
+&quot;核心矛盾是：交流电效率高但危险，直流电安全但不经济。爱迪生在利用公众的恐惧——他甚至用交流电公开电死动物来证明它的危险性。&quot;
+
+&quot;$player_name，世博会需要你做一个决定。你为威斯汀豪斯工作——你推荐哪种系统？&quot;
+
+(link: &quot;⚡ 推荐交流电系统&quot;)[
+  (set: $current_side to &quot;ac&quot;)
+  (set: $dc_dominant to false)
+  (goto: &quot;1888-选交流&quot;)
+]
+
+(link: &quot;🔋 推荐直流电系统&quot;)[
+  (set: $current_side to &quot;dc&quot;)
+  (set: $dc_dominant to true)
+  (goto: &quot;1888-选直流&quot;)
+]
+</tw-passagedata><tw-passagedata pid="39" name="1888-选交流" tags="" position="2100,1625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(20,15,25)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 25), 1, (rgb: 40, 30, 50))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你向博览会委员会陈述了交流电系统的方案。
+
+**你**：
+&quot;先生们，交流电可以用变压器把电压升到几千伏再输送，到了目的地再降回安全电压。一座发电站就能覆盖整个博览会场地。如果用直流电——我们需要在园区里建至少五座发电站，成本将是三倍。&quot;
+
+**爱迪生**（立刻反击）：
+&quot;成本？你说的是成本？！一条人命值多少钱？上周纽约又有人被交流电线电死了！你们想让来参观博览会的女人和孩子暴露在这种危险之下？&quot;
+
+博览会委员会的人面面相觑。爱迪生的话确实触动了他们——公众安全是头等大事。
+
+**威斯汀豪斯**（小声对你说）：
+&quot;他在用恐惧打牌。我们需要一个公关方案来消除公众疑虑。你有什么主意？&quot;
+
+**A.M.P.**：
+&quot;$player_name，这是电流战争的转折点。你需要一个策略来证明交流电是安全的。&quot;
+
+---
+
+(link: &quot;💡 做一场公开技术演示：让交流电安全地点亮十万盏灯&quot;)[
+  (set: $pr_choice to &quot;demo&quot;)
+  (goto: &quot;1888-演示方案&quot;)
+]
+
+(link: &quot;💡 制定安全标准：提出绝缘、接地、漏电保护等规范&quot;)[
+  (set: $pr_choice to &quot;standard&quot;)
+  (goto: &quot;1888-标准方案&quot;)
+]
+
+(link: &quot;💡 用爱迪生的方法反击：公开展示直流电的缺陷&quot;)[
+  (set: $pr_choice to &quot;attack&quot;)
+  (goto: &quot;1888-攻击方案&quot;)
+]
+</tw-passagedata><tw-passagedata pid="40" name="1888-选直流" tags="" position="2225,1625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(20,15,25)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 20, 15, 25), 1, (rgb: 40, 30, 50))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你向博览会委员会提出了一个出人意料的建议——在威斯汀豪斯的阵营里推荐直流电。
+
+**威斯汀豪斯**（震惊地）：
+&quot;你在说什么？我请你来是推广交流电的！&quot;
+
+**你**：
+&quot;威斯汀豪斯先生，交流电确实更适合远距离输电。但博览会不是城市电网——它是一个集中的、面积有限的园区。在这个尺度上，直流电的低压安全优势更重要。&quot;
+
+&quot;几十万游客，包括孩子，会在这里走来走去。万一有人碰到裸露的电线——110伏直流电可能只是一次电击，但几千伏的交流电是致命的。&quot;
+
+**特斯拉**（冷冷地看着你）：
+&quot;短视。&quot;
+
+**爱迪生**（则露出了笑容）：
+&quot;终于有个明白人了。&quot;
+
+**A.M.P.**：
+&quot;$player_name，你选择了安全优先。这在工程上不是错误——但你改变了历史走向。在正常时间线里，交流电在世博会上的成功推广是它最终成为主流的关键一步。&quot;
+
+&quot;你现在需要解决直流电的核心难题：**远距离输电**。博览会或许可以用直流电——但之后的城市电网呢？&quot;
+
+---
+
+(link: &quot;💡 提议在园区密集建设多座小型直流发电站&quot;)[
+  (set: $pr_choice to &quot;multi_station&quot;)
+  (goto: &quot;1888-直流方案&quot;)
+]
+
+(link: &quot;💡 建议研发直流电压转换技术（历史上几十年后才有的技术）&quot;)[
+  (set: $pr_choice to &quot;dc_converter&quot;)
+  (goto: &quot;1888-直流方案&quot;)
+]
+</tw-passagedata><tw-passagedata pid="41" name="1888-演示方案" tags="" position="2100,1750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(25,18,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 18, 30), 1, (rgb: 45, 35, 55))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你提出了一个大胆的计划：在博览会开幕前举办一场公开演示——用交流电同时点亮十万盏白炽灯。
+
+**威斯汀豪斯**（眼睛一亮）：
+&quot;十万盏......如果我们能做到，那就不需要任何争论了。&quot;
+
+**特斯拉**（点头）：
+&quot;我可以设计一套双相交流电系统。用两组相位不同的交流电同时工作，功率输出更稳定。&quot;
+
+你们花了三个月准备。特斯拉亲自设计了十二台交流发电机。威斯汀豪斯的工人在地下铺设了数百公里的电缆。
+
+开幕之夜——
+
+**博览会主席**按下开关。
+
+(text-style: &quot;fidget&quot;)[一秒。两秒。]
+
+十万盏灯同时亮了。
+
+整座&quot;白色之城&quot;被交流电照得如同白昼。人群发出惊叹声。有人哭了。在这个大多数人还在用煤油灯的年代，他们第一次看到了夜晚可以被征服。
+
+**爱迪生**站在人群中，表情复杂。他知道自己输了。
+
+**A.M.P.**：
+&quot;这就是历史上真正发生的事。1893年芝加哥世博会，威斯汀豪斯和特斯拉用交流电照亮了整座博览会，成本只有爱迪生报价的三分之一。从这一夜起，交流电成为了电力系统的标准。&quot;
+
+[[继续-&gt;1888-结局-交流]]
+</tw-passagedata><tw-passagedata pid="42" name="1888-结局-交流" tags="" position="2200,2025" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(15,10,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 30), 1, (rgb: 35, 25, 55))))
+(enchant: ?page, (text-colour: (hsl: 50, 0.8, 0.8)))
+(set: $innovation_points to it + 1)}
+
+(text-style: &quot;fidget&quot;)[✅ 时间线节点修复完成：1888 · 电流战争]
+
+**A.M.P.**：
+&quot;交流电胜出。这是正常历史的走向——你保住了它。&quot;
+
+---
+
+**📖 知识档案已更新：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**电流战争的本质**：不是&quot;谁对谁错&quot;，而是一道经典的工程权衡题。
+
+**直流电（DC）的优势**：
+- 电压稳定，电子设备友好（电池、芯片都是直流）
+- 低压时安全性更好
+- 没有频率问题，不会产生电磁干扰
+
+**交流电（AC）的优势**：
+- 可以用变压器轻松升压/降压（法拉第的电磁感应！）
+- 高压输电损耗极低，适合远距离传输
+- 发电机结构更简单（旋转磁场直接产生交流电）
+
+**历史结局**：交流电赢得了电力传输的主导权，但直流电从未消亡。今天你手机里的电池、电脑里的芯片，用的全是直流电。电网是交流的，但终端设备是直流的——这就是为什么你的手机充电器里有一个&quot;整流器&quot;，把交流电变回直流电。
+
+**讽刺的结局**：二十一世纪，高压直流输电（HVDC）重新崛起，用于跨海和超远距离输电。爱迪生的直流电，以一种他想不到的方式回来了。
+]
+
+---
+
+(if: $pr_choice is &quot;demo&quot;)[
+**A.M.P.**：
+&quot;你选择了用事实说话——十万盏灯，无需争论。最有力的工程论证就是让产品自己开口。&quot;
+]
+(if: $pr_choice is &quot;standard&quot;)[
+**A.M.P.**：
+&quot;你选择了制定规则——这比赢得一场合同更深远。安全标准是工程文明的基石。$player_name，你有做工程师的天赋。&quot;
+(set: $ethics_score to it + 10)
+]
+(if: $pr_choice is &quot;attack&quot;)[
+**A.M.P.**：
+&quot;你选择了数据反击——有效，但不优雅。工程师最好的武器是解决方案，不是攻击对手。不过......结果是一样的。&quot;
+]
+
+---
+
+**A.M.P.**：
+&quot;下一个断裂点：**1960年，贝尔实验室**。电气工程即将从&#39;强电&#39;时代跨入&#39;弱电&#39;时代——晶体管的发明。&quot;
+
+&quot;但时间线显示，晶体管的原型机......碎了。&quot;
+
+[[启动时空跳跃：1960年-&gt;节点4-1960]]
+</tw-passagedata><tw-passagedata pid="43" name="1888-标准方案" tags="" position="2250,1750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(25,18,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 18, 30), 1, (rgb: 45, 35, 55))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你提出了一套完整的电气安全标准方案。
+
+**你**：
+&quot;爱迪生先生说得对——交流电在高压下确实危险。但危险的不是交流电本身，而是我们缺乏安全标准。&quot;
+
+你在黑板上画出了一套方案：
+
+&gt;**1. 绝缘**：所有电缆必须用橡胶或搪瓷包裹
+&gt;**2. 接地**：每个设备外壳连接接地线，漏电时电流导入大地
+&gt;**3. 漏电保护**：在变压器二次侧安装保险丝，电流超标自动断开
+&gt;**4. 电压分级**：高压线路架设在高处，到达用户端降压到安全电压
+
+**特斯拉**（认真地看了你的方案）：
+&quot;这些......在技术上都是可行的。尤其是接地和保险丝，可以解决绝大多数触电事故。&quot;
+
+**爱迪生**（沉默了一会儿）：
+&quot;标准？你们的行业连个标准协会都没有。谁来执行？&quot;
+
+**威斯汀豪斯**：
+&quot;那我们就建一个。先生们——也许我们需要的不是一场战争，而是一套所有人都遵守的规则。&quot;
+
+**A.M.P.**：
+&quot;$player_name，你选择了一条历史上没有走过的路——用安全标准代替恐惧营销。在真实历史中，美国国家电气规程要到1897年才正式建立。你把它提前了将近十年。&quot;
+
+&quot;有意思的是——这条路可能比公开演示更有长远意义。&quot;
+
+[[继续-&gt;1888-结局-交流]]
+</tw-passagedata><tw-passagedata pid="44" name="1888-攻击方案" tags="" position="2400,1750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(25,18,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 18, 30), 1, (rgb: 45, 35, 55))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+你建议以牙还牙——公开揭露直流电系统的经济缺陷。
+
+**你**：
+&quot;爱迪生先生，您的珍珠街发电站只能覆盖方圆一公里。纽约市有多大？如果全城用直流电，需要多少座发电站？每座的成本是多少？占地面积呢？噪音呢？排放呢？&quot;
+
+你拿出数据（A.M.P.在耳机里实时提供的）：
+
+&gt;纽约全城使用直流电 → 需要约 200 座发电站
+&gt;总成本：约 3 亿美元（1888年币值）
+&gt;每座发电站产生煤烟、噪音，居民投诉不断
+
+**爱迪生**（被数据击中，但嘴硬）：
+&quot;技术会进步的！直流电压会提高——&quot;
+
+**特斯拉**（冷笑）：
+&quot;用什么提高？直流电没有变压器。你只能加粗电缆——成本更高。&quot;
+
+场面一时之间倒向了交流电阵营。但你注意到博览会委员会的人脸上并不是认同，而是——厌倦。他们厌倦了争吵。
+
+**A.M.P.**：
+&quot;$player_name，你的数据是对的，但策略有问题。攻击对手不如展示自己。委员会想看到的是解决方案，不是互相揭短。&quot;
+
+&quot;不过......时间线没有崩溃。交流电的经济优势足够明显，委员会最终还是会选择它。只是过程不太体面。&quot;
+
+[[继续-&gt;1888-结局-交流]]
+</tw-passagedata><tw-passagedata pid="45" name="1888-直流方案" tags="" position="2025,1900" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(25,18,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 25, 18, 30), 1, (rgb: 45, 35, 55))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.8)))}
+
+(if: $pr_choice is &quot;multi_station&quot;)[
+你设计了一套分布式直流供电方案：在博览会园区内每500米建一座微型发电站，用短距离低压直流电为各展馆供电。
+
+**爱迪生**（满意地点头）：
+&quot;这才是正确的思路。安全、可靠、每个区域独立——一座出故障不影响其他的。&quot;
+
+**A.M.P.**：
+&quot;工程上可行，但成本是交流电方案的三倍。而且这种模式只适用于博览会这种集中场地——将来的城市电网没法这么做。你本质上是在用钱买安全。&quot;
+]
+
+(if: $pr_choice is &quot;dc_converter&quot;)[
+你提出了一个超前的概念：开发一种能把直流电压升高的转换装置——某种&quot;直流变压器&quot;。
+
+**特斯拉**（第一次露出了感兴趣的表情）：
+&quot;直流升压......理论上需要先把直流转成交流，升压后再整流回直流。但目前没有可靠的整流器。&quot;
+
+**爱迪生**：
+&quot;太复杂了。我们不需要那种东西——&quot;
+
+**A.M.P.**：
+&quot;$player_name，你知道吗——你刚才描述的东西叫做&#39;直流-直流转换器&#39;。历史上要到二十世纪中期才出现，而高压直流输电（HVDC）在二十一世纪才成为主流技术。你的想法领先了一百多年。&quot;
+
+&quot;但在1888年，这只是一个梦。&quot;
+]
+
+不管用哪种方案，世博会在直流电的照明下也成功开幕了——只是规模较小，灯光不如交流电方案那么壮观。
+
+**A.M.P.**：
+&quot;你选择了直流电，改变了历史走向。在你的时间线里，交流电的推广将被延迟数十年。这会影响后续的一切——农村电气化、工业发展、甚至晶体管的发明时间。&quot;
+
+&quot;记住这个选择，$player_name。你会在未来看到它的后果。&quot;
+
+[[继续-&gt;1888-结局-直流]]
+</tw-passagedata><tw-passagedata pid="46" name="1888-结局-直流" tags="" position="2025,2025" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(15,10,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 15, 10, 30), 1, (rgb: 35, 25, 55))))
+(enchant: ?page, (text-colour: (hsl: 40, 0.6, 0.7)))
+(set: $innovation_points to it + 1)}
+
+(text-style: &quot;fidget&quot;)[⚠ 时间线节点修复完成（偏移）：1888 · 电流战争]
+
+**A.M.P.**：
+&quot;时间线没有崩溃——但被你改变了走向。直流电在你的选择下获得了更长的主导期。&quot;
+
+&quot;这不一定是坏事，$player_name。但每一个工程选择都有代价。&quot;
+
+---
+
+**📖 知识档案已更新：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**你的选择改变了什么？**
+
+在正常历史中，交流电在1893年世博会后迅速推广。但在你的时间线里：
+
+- 农村电气化延迟了约20年（直流电无法远距离输电）
+- 工业用电成本更高（需要更多发电站）
+- 但电气安全事故减少了（低压直流更安全）
+- 电子设备的发展反而可能加速（直流环境对电子管和晶体管更友好）
+
+**工程启示**：没有&quot;最优解&quot;，只有&quot;在约束条件下的最佳折中&quot;。你选择了安全和稳定，代价是效率和经济性。这就是工程决策的本质。
+]
+
+---
+
+**A.M.P.**：
+&quot;下一个断裂点：**1960年，贝尔实验室**。进入弱电时代——晶体管。&quot;
+
+&quot;有一件事要提醒你：因为你选择了直流电主导，1960年的世界电力供应比正常历史更紧张。电子管的高功耗会是一个更迫切的问题——晶体管的发明对这个时间线来说更加关键。&quot;
+
+[[启动时空跳跃：1960年-&gt;节点4-1960]]
+</tw-passagedata><tw-passagedata pid="47" name="节点4-1960" tags="" position="3150,250" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: white))}
+
+(text-style: &quot;rumble&quot;)[时空跳跃完成。]
+
+你的视野从白光中恢复。
+
+空气中有一股奇特的化学味——高纯度硅和氢氟酸的气味。荧光灯管在头顶发出惨白的光，嗡嗡作响。
+
+你站在一间无尘实验室的门口。玻璃门上贴着一个标志：
+
+&gt;**BELL TELEPHONE LABORATORIES**
+&gt;**贝尔电话实验室**
+&gt;**固态物理部**
+
+透过玻璃，你看到一台显微镜前坐着一个人，他正在用镊子夹着一块比指甲盖还小的东西——
+
+它碎了。
+
+---
+
+**[ 第四章：硅基革命 · 即将开始 ]**
+
+(text-colour: gray)[（第三章结束）]
+[[第四章-&gt;1960]]</tw-passagedata><tw-passagedata pid="48" name="1960" tags="" position="3150,375" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))
+(set: $current_year to 1960)
+(set: $material_choice to &quot;none&quot;)
+(set: $purify_method to &quot;none&quot;)
+(set: $purity_level to 0)
+(set: $assembly_step to 0)
+(set: $clues_found to 0)
+(set: $time_pressure to false)}
+
+(text-style: &quot;rumble&quot;)[「啪嗒。」]
+
+——像什么精密的东西摔碎了。
+
+紧接着是一声压抑的叹息。
+
+**A.M.P.**（耳机里）：
+&quot;$player_name，那个声音来自前方的无尘室。有人刚刚摔碎了什么东西——而在这间实验室里，任何碎掉的东西都可能价值连城。&quot;
+
+(if: $dc_dominant is true)[
+&quot;提醒你：因为你在1888年选择了直流电，这条时间线的电力供应比正常历史更紧张。现在全世界还在用电子管——每台计算机有一万多根电子管，功耗相当于一栋楼。晶体管的发明在这条时间线里是**生死攸关**的。&quot;
+]
+
+(if: $dc_dominant is false)[
+&quot;虽然交流电让电力不成问题，但电子管的**体积**是瓶颈。一台ENIAC计算机占满一整间房，重30吨。人类需要更小的开关——那就是晶体管。&quot;
+]
+
+[[走向无尘室-&gt;1960-无尘室]]
+</tw-passagedata><tw-passagedata pid="49" name="1960-无尘室" tags="" position="3150,500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+你推开玻璃门。
+
+无尘室里弥漫着一股微酸的化学气味。一个穿白大褂的中年人正蹲在地上，盯着几块碎片发呆。他的手在微微发抖。
+
+旁边的操作台上，一台精密的显微镜还亮着灯。一个金属夹具张着嘴——它刚才夹着的东西已经不在了。
+
+碎了。碎片散落在无尘室的地板上。
+
+**研究员**（抬头看到你，声音沙哑）：
+&quot;你是新来的？......无所谓了。都结束了。&quot;
+
+他捡起最大的一块碎片，放在灯光下。那是一块半透明的灰色晶体，比指甲盖还小。
+
+&quot;这是我们花了六个月做出来的硅锗合金晶体管原型。全世界只有这一个。我刚刚......手滑了。&quot;
+
+**A.M.P.**：
+&quot;时间线断裂点确认。这块晶体管原型的碎裂不是意外——是时间线干扰的结果。在正常历史中，这个实验会成功，晶体管技术会进入量产阶段。&quot;
+
+&quot;$player_name，你需要帮他重新制作一块。但首先——你得了解晶体管是什么。&quot;
+
+[[了解晶体管-&gt;1960-知识讲解]]
+[[直接检查碎片-&gt;1960-检查碎片]]
+</tw-passagedata><tw-passagedata pid="50" name="1960-知识讲解" tags="" position="3075,625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+**A.M.P.**开始讲解。他的语气比平时认真了不少。
+
+**A.M.P.**：
+&quot;好，速成课。集中注意力，$player_name。&quot;
+
+---
+
+**📖 晶体管速成：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**什么是晶体管？**
+一个用半导体材料做的微型电子开关。它能做两件事：
+1. **开关**——控制电流通过或截止（数字电路的基础，0和1）
+2. **放大**——用微小的信号控制大的电流（音响、通信的基础）
+
+**为什么需要它？**
+在晶体管之前，人类用**电子管**做同样的事。但电子管又大又热又脆弱：
+- 一台ENIAC计算机 = 17,468根电子管 = 占满一间房 = 功耗150千瓦
+- 每隔几分钟就有一根烧掉，需要专人巡检更换
+
+**半导体是什么？**
+既不是导体（铜），也不是绝缘体（橡胶）。它的导电性介于两者之间——而且可以**人为控制**。
+- 纯硅几乎不导电
+- 但如果你往硅里掺入微量的其他元素（**掺杂**）——它就变成可控的导体
+- 掺磷 → **N型**半导体（多了自由电子，带负电）
+- 掺硼 → **P型**半导体（多了&quot;空穴&quot;，带正电）
+- 把P型和N型叠在一起 → **PN结** → 单向导电 → 这就是晶体管的心脏
+]
+
+---
+
+**A.M.P.**：
+&quot;明白了吗？简单说：纯硅 + 精确掺杂 = 晶体管。但&#39;精确&#39;两个字是关键——硅的纯度要求是99.9999999%，九个九。一粒灰尘就能毁掉一切。&quot;
+
+&quot;这就是为什么我们在无尘室里。&quot;
+
+(set: $clues_found to it + 1)
+
+[[回去检查碎片-&gt;1960-检查碎片]]
+</tw-passagedata><tw-passagedata pid="51" name="1960-检查碎片" tags="" position="3200,625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+你蹲下来，小心地检查地板上的碎片。
+
+研究员递给你一副手套和一把镊子。
+
+碎片散落了一地。你能看到三种不同的部分——
+
+---
+
+**🔍 点击碎片检查：**
+
+(link-reveal: &quot;【碎片①】灰色晶体碎块&quot;)[
+(set: $clues_found to it + 1)
+(text-colour: (hsl: 50, 1, 0.7))[→ 这是**锗**（Germanium），早期晶体管的主要材料。表面有一道裂纹——不是摔碎的，像是**内部应力**导致的断裂。锗晶体在温度变化时容易碎裂，这是它最大的弱点。]
+]
+
+(link-reveal: &quot;【碎片②】金色细丝&quot;)[
+(set: $clues_found to it + 1)
+(text-colour: (hsl: 50, 1, 0.7))[→ 这是**金丝引线**，连接晶体管的三个极（基极、发射极、集电极）到外部电路。做工非常精细——在显微镜下才看得清。]
+]
+
+(link-reveal: &quot;【碎片③】底座上的白色残留物&quot;)[
+(set: $clues_found to it + 1)
+(text-colour: (hsl: 50, 1, 0.7))[→ 这是**氧化层**。硅或锗表面会自然形成一层氧化物，起到绝缘保护作用。但这层氧化物如果不均匀，会导致漏电。你注意到——碎片上的氧化层厚薄不一。]
+]
+
+---
+
+(live: 3s)[(if: $clues_found &gt;= 3)[(stop:)
+
+**A.M.P.**：
+&quot;综合这些线索：原型用的是**锗**，但锗的热稳定性很差。氧化层不均匀说明工艺还不成熟。$player_name，如果我们要重新制作——也许应该换一种材料。&quot;
+
+**研究员**（犹豫地）：
+&quot;你是说......换成硅？硅的提纯比锗难十倍。但如果能解决纯度问题......&quot;
+
+[[进入材料选择-&gt;1960-选材料]]
+]]</tw-passagedata><tw-passagedata pid="52" name="1960-选材料" tags="" position="3200,750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+研究员带你走到实验室后面的材料柜。里面有两种半导体原料：
+
+---
+
+**🔘 锗（Germanium）**
+
+&gt;原子序数32，银白色金属
+&gt;优点：提纯工艺成熟，实验室已经掌握
+&gt;缺点：耐温性差（超过75°C性能急剧下降），容易碎裂
+&gt;历史地位：第一代晶体管的主力材料
+
+**🔵 硅（Silicon）**
+
+&gt;原子序数14，深灰色晶体
+&gt;优点：耐温性好（可承受150°C以上），地球上储量丰富（沙子的主要成分）
+&gt;缺点：提纯极难——需要九个九的纯度（99.9999999%）
+&gt;历史地位：后来取代锗，成为所有芯片的基础材料。&quot;硅谷&quot;因此得名
+
+---
+
+(if: $safety_first is true)[
+**A.M.P.**（安全评估）：
+&quot;锗是安全牌——我们知道怎么做。硅是冒险——提纯难度极高，但如果成功，做出来的晶体管更稳定、更耐用。你的手套传感器显示，刚才碎掉的原型就是因为锗的热胀冷缩系数太大。&quot;
+]
+
+(if: $safety_first is false)[
+**A.M.P.**（技术分析）：
+&quot;你的线圈检测到硅晶体的晶格结构比锗更紧密、更规则。理论上，硅做出来的晶体管频率响应更好、漏电更少。但提纯硅——那是另一个量级的挑战。&quot;
+]
+
+(link: &quot;🔘 选锗——稳妥，用已知工艺重做&quot;)[
+  (set: $material_choice to &quot;germanium&quot;)
+  (goto: &quot;1960-选提纯&quot;)
+]
+
+(link: &quot;🔵 选硅——冒险，但如果成功会改变一切&quot;)[
+  (set: $material_choice to &quot;silicon&quot;)
+  (goto: &quot;1960-选提纯&quot;)
+]
+</tw-passagedata><tw-passagedata pid="53" name="1960-线索总结" tags="" position="2975,500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+**A.M.P.**：
+&quot;综合这些线索：原型用的是**锗**，但锗的热稳定性很差。氧化层不均匀说明工艺还不成熟。$player_name，如果我们要重新制作——也许应该换一种材料。&quot;
+
+**研究员**（犹豫地）：
+&quot;你是说......换成硅？硅的提纯比锗难十倍。但如果能解决纯度问题......&quot;
+
+[[进入材料选择-&gt;1960-选材料]]</tw-passagedata><tw-passagedata pid="54" name="1960-选提纯" tags="" position="3200,875" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,15,20)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 15, 20), 1, (rgb: 20, 30, 40))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+(if: $material_choice is &quot;silicon&quot;)[
+**研究员**（紧张地）：
+&quot;硅......好吧。但要达到九个九的纯度，我们需要选择一种提纯方法。&quot;
+]
+
+(if: $material_choice is &quot;germanium&quot;)[
+**研究员**：
+&quot;锗的提纯我们已经做过很多次了。但既然要重做，不如试试更好的方法——也许能提高纯度。&quot;
+]
+
+他在黑板上画了两种工艺：
+
+---
+
+**🔥 区域熔炼法（Zone Refining）**
+
+&gt;原理：用一个环形加热器沿着晶体棒缓慢移动
+&gt;加热区的材料熔化，杂质溶解在液态区域中
+&gt;随着加热器移动，杂质被&quot;推&quot;到棒的一端
+&gt;最后切掉杂质集中的那一端
+&gt;优点：可以反复多次，每次都更纯
+&gt;难度：⭐⭐⭐（需要精确控制温度和速度）
+
+**💎 切克劳斯基法（Czochralski Method）**
+
+&gt;原理：把原料全部熔化在坩埚里
+&gt;用一根&quot;籽晶&quot;（纯净的小晶种）慢慢从液面上拉起
+&gt;原子一层层排列在籽晶上，形成完美的单晶体
+&gt;杂质留在液态中，不会进入晶体
+&gt;优点：一次成型，晶体质量极高
+&gt;难度：⭐⭐⭐⭐（拉晶速度稍有偏差，整根就废了）
+
+---
+
+**A.M.P.**：
+&quot;两种方法各有千秋。区域熔炼更稳——可以多做几次。切克劳斯基更极端——做出来的晶体质量最好，但容错率很低。&quot;
+
+(link: &quot;🔥 选区域熔炼法（稳扎稳打）&quot;)[
+  (set: $purify_method to &quot;zone&quot;)
+  (goto: &quot;1960-提纯过程&quot;)
+]
+
+(link: &quot;💎 选切克劳斯基法（追求极致）&quot;)[
+  (set: $purify_method to &quot;czochralski&quot;)
+  (goto: &quot;1960-提纯过程&quot;)
+]
+</tw-passagedata><tw-passagedata pid="55" name="1960-提纯过程" tags="" position="2975,1000" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))
+(set: $purity_level to 0)
+(set: _round to 0)
+(set: _target to 0)}
+
+(if: $purify_method is &quot;zone&quot;)[
+
+**区域熔炼开始。**
+
+加热环套在晶体棒上，开始缓慢移动。棒的中段发出暗红色的光——那里的温度超过了1400°C。
+
+**A.M.P.**：
+&quot;每一轮熔炼会提高纯度。你需要决定熔炼几轮——轮数越多越纯，但每多一轮都有风险（晶体可能因为反复加热而碎裂）。&quot;
+
+&quot;目标纯度：至少 99.9999%（六个九）才能做晶体管。&quot;
+
+---
+
+**🌡️ 提纯控制面板：**
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.90%||]
+
+(link: &quot;▶ 第1轮熔炼&quot;)[(set: $purity_level to 1)(goto: &quot;1960-熔炼1&quot;)]
+]
+
+(if: $purify_method is &quot;czochralski&quot;)[
+
+**切克劳斯基拉晶开始。**
+
+坩埚中的硅（或锗）已经完全熔化，表面像一面银色的镜子。研究员用机械臂夹着一根细小的籽晶，缓缓降向液面。
+
+籽晶接触到液面的那一瞬间——液面微微凹陷，原子开始在籽晶底部排列。
+
+**A.M.P.**：
+&quot;拉晶的关键是**速度**。太快——晶体来不及排列，会出现缺陷。太慢——杂质有时间扩散进来。你需要选择合适的拉晶速度。&quot;
+
+---
+
+**💎 拉晶控制面板：**
+
+(link: &quot;🐢 慢速拉晶（1mm/分钟）——安全但耗时，杂质可能扩散&quot;)[(set: $purity_level to 2)(goto: &quot;1960-拉晶结果&quot;)]
+
+(link: &quot;⚖️ 中速拉晶（3mm/分钟）——平衡速度和质量&quot;)[(set: $purity_level to 3)(goto: &quot;1960-拉晶结果&quot;)]
+
+(link: &quot;🐇 快速拉晶（5mm/分钟）——高效但晶格可能有缺陷&quot;)[(set: $purity_level to 1)(goto: &quot;1960-拉晶结果&quot;)]
+]
+</tw-passagedata><tw-passagedata pid="56" name="1960-熔炼1" tags="" position="3100,1000" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+加热环缓慢地从棒的一端移动到另一端。你能看到熔化区域像一圈亮橙色的光环，在晶体棒上缓缓滑过。
+
+杂质被推向末端。棒的颜色从灰色渐渐变得更加透明。
+
+**第1轮完成。**
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.99%||]（四个九）
+
+**A.M.P.**：
+&quot;四个九。还不够做晶体管。继续还是停止？&quot;
+
+(link: &quot;▶ 第2轮熔炼&quot;)[(set: $purity_level to 2)(goto: &quot;1960-熔炼2&quot;)]
+
+(link: &quot;⏹ 停止，用当前纯度试试&quot;)[(goto: &quot;1960-组装&quot;)]
+</tw-passagedata><tw-passagedata pid="57" name="1960-熔炼2" tags="" position="2975,1150" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+第二轮。加热环再次从头到尾滑过。
+
+这一次你注意到末端的杂质区域明显变大了——深灰色的杂质像被扫到角落的灰尘一样堆积在那里。
+
+**第2轮完成。**
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.9999%||]（六个九）
+
+**A.M.P.**：
+&quot;六个九！达到基本要求了。但如果你想做最好的晶体管——九个九才是终极目标。要不要再来一轮？&quot;
+
+&quot;但警告——晶体棒已经经历了两次热循环，再来一次有10%的概率碎裂。&quot;
+
+(link: &quot;▶ 第3轮熔炼（冒险冲击更高纯度）&quot;)[(set: $purity_level to 3)(goto: &quot;1960-熔炼3&quot;)]
+
+(link: &quot;⏹ 六个九够了，开始组装&quot;)[(goto: &quot;1960-组装&quot;)]
+</tw-passagedata><tw-passagedata pid="58" name="1960-熔炼3" tags="" position="3100,1150" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+第三轮。
+
+加热环启动。你屏住呼吸。晶体棒在高温中微微颤动——
+
+(set: _luck to (random: 1, 10))
+
+(if: _luck &lt;= 8)[
+棒没有碎。
+
+加热环走完全程。末端的杂质区域变成了深黑色——所有杂质都被推到了那里。研究员用金刚石刀把杂质端切掉。
+
+**第3轮完成。**
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.99999%||]（七个九）
+
+**A.M.P.**：
+&quot;七个九！超过了基本要求。这块材料做出来的晶体管会非常优秀。&quot;
+
+(set: $purity_level to 4)
+
+[[开始组装晶体管-&gt;1960-组装]]
+]
+
+(if: _luck &gt; 8)[
+(text-style: &quot;rumble&quot;)[「啪。」]
+
+棒碎了。从中间断成两截。
+
+**研究员**（闭上眼睛）：
+&quot;......又来。&quot;
+
+沉默了几秒。然后他睁开眼，从碎片中挑出较大的一截：
+
+&quot;这一截的纯度应该还能用。大概......六个九左右。不完美，但够了。&quot;
+
+**A.M.P.**：
+&quot;$player_name，贪心是工程师的大敌。不过——好消息是你还有材料可用。&quot;
+
+(set: $purity_level to 2)
+
+[[用残余材料开始组装-&gt;1960-组装]]
+]
+</tw-passagedata><tw-passagedata pid="59" name="1960-组装" tags="" position="3100,1275" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))
+
+研究员把提纯好的材料切成薄片——&quot;晶圆&quot;。
+
+现在到了最关键的一步：**掺杂**——往纯净的半导体中精确地加入微量杂质，制造出PN结。
+
+**A.M.P.**：
+&quot;这是一道手速题，$player_name。掺杂的顺序不能搞错。&quot;
+
+&quot;制作一个NPN型晶体管需要三步：
+1. 先在N型基底上扩散一层P型区域（掺**硼**）
+2. 再在P型区域上扩散一层N型区域（掺**磷**）
+3. 最后焊接三根引线——**发射极、基极、集电极**&quot;
+
+&quot;简单说：**N-P-N**，三明治结构。&quot;
+
+---
+
+**🔧 组装步骤——按正确顺序点击：**
+
+(set: $assembly_step to 0)
+
+(link-repeat: &quot;① 在基底上掺硼（形成P区）&quot;)[
+  (if: $assembly_step is 0)[
+    (set: $assembly_step to 1)
+    (replace: ?status)[(text-colour: (hsl: 120, 1, 0.6))[✅ P区形成成功！硼原子扩散进入晶格，产生&quot;空穴&quot;载流子。]]
+  ](else:)[
+    (replace: ?status)[(text-colour: (hsl: 0, 1, 0.6))[❌ 顺序不对！]]
+  ]
+]
+
+(link-repeat: &quot;② 在P区上掺磷（形成第二层N区）&quot;)[
+  (if: $assembly_step is 1)[
+    (set: $assembly_step to 2)
+    (replace: ?status)[(text-colour: (hsl: 120, 1, 0.6))[✅ 第二层N区形成！磷原子提供自由电子。NPN三明治结构完成！]]
+  ](else:)[
+    (replace: ?status)[(text-colour: (hsl: 0, 1, 0.6))[❌ 顺序不对！你需要先掺硼形成P区。]]
+  ]
+]
+
+(link-repeat: &quot;③ 焊接引线（发射极·基极·集电极）&quot;)[
+  (if: $assembly_step is 2)[
+    (set: $assembly_step to 3)
+    (replace: ?status)[(text-colour: (hsl: 120, 1, 0.6))[✅ 三根金丝焊接完成！晶体管组装完毕！]]
+  ](else:)[
+    (replace: ?status)[(text-colour: (hsl: 0, 1, 0.6))[❌ NPN结构还没完成，不能焊引线！]]
+  ]
+]
+
+---
+
+**状态显示：**
+|status&gt;[等待操作......]
+
+---
+
+(live: 2s)[(if: $assembly_step &gt;= 3)[(stop:)
+
+[[测试晶体管-&gt;1960-测试]]
+]]</tw-passagedata><tw-passagedata pid="60" name="1960-拉晶结果" tags="" position="2750,1150" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(8,12,18)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 8, 12, 18), 1, (rgb: 18, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+机械臂缓缓上升。一根晶莹的晶体棒从银色液面中被拉出——
+
+(if: $purity_level is 2)[
+晶体棒又长又细，表面光滑如镜。但研究员皱起了眉头。
+
+**研究员**：
+&quot;太慢了......你看晶体底部，有一圈淡淡的雾——那是杂质扩散进来了。上面的部分没问题，但可用长度缩短了一半。&quot;
+
+**A.M.P.**：
+&quot;慢速的问题：杂质有足够的时间从液面扩散到已凝固的晶体里。纯度达标——大约六个九——但浪费了不少材料。&quot;
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.9999%||]（六个九）
+]
+
+(if: $purity_level is 3)[
+晶体棒被稳稳地拉出。长度适中，表面完美无瑕。研究员凑近看了看，露出了一个微笑。
+
+**研究员**：
+&quot;漂亮。晶格排列均匀，没有可见缺陷。这根棒可以切出至少二十片晶圆。&quot;
+
+**A.M.P.**：
+&quot;中速——最佳平衡点。纯度七个九，晶格质量优秀。$player_name，好判断。&quot;
+
+当前纯度：(text-colour: (hsl: 120, 1, 0.6))[||99.99999%||]（七个九）
+
+(set: $purity_level to 4)
+]
+
+(if: $purity_level is 1)[
+晶体棒被快速拉出——但你立刻看到了问题。棒的表面有细微的阶梯状纹路，像年轮一样。
+
+**研究员**（叹气）：
+&quot;太快了。原子来不及排列整齐，晶格里到处是**位错**——结构缺陷。这根棒可以用，但做出来的晶体管漏电会很大。&quot;
+
+**A.M.P.**：
+&quot;快速拉晶的代价：纯度只有五个九，而且晶格有缺陷。勉强能用，但性能会打折扣。&quot;
+
+当前纯度：(text-colour: (hsl: 40, 1, 0.6))[||99.999%||]（五个九）
+]
+
+[[开始组装晶体管-&gt;1960-组装]]
+
+</tw-passagedata><tw-passagedata pid="61" name="1960-测试" tags="" position="3100,1400" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,10,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 10, 15), 1, (rgb: 15, 25, 35))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.5, 0.8)))}
+
+研究员把新做好的晶体管小心翼翼地放到测试台上。
+
+三根引线分别接上电源和示波器。
+
+**研究员**（手指悬在开关上方）：
+&quot;准备好了吗？&quot;
+
+你点头。
+
+他按下开关。
+
+---
+
+(set: _quality to 0)
+
+(if: $material_choice is &quot;silicon&quot;)[(set: _quality to it + 2)]
+(if: $material_choice is &quot;germanium&quot;)[(set: _quality to it + 1)]
+(if: $purity_level &gt;= 3)[(set: _quality to it + 2)]
+(if: $purity_level is 2)[(set: _quality to it + 1)]
+(if: $purity_level &lt;= 1)[(set: _quality to it + 0)]
+
+(if: _quality &gt;= 3)[
+
+示波器上的波形跳了一下——然后稳稳地画出了一条漂亮的放大曲线。
+
+输入一个微弱的信号......输出端出现了一个放大了**一百倍**的信号。完美。
+
+**研究员**（双手捂住脸，声音发颤）：
+&quot;成了......成了！增益100倍，漏电流低于1微安......这比碎掉的那个还好！&quot;
+
+他转过身，眼眶红了：
+&quot;六个月的工作......我以为全完了。谢谢你，不管你是谁。&quot;
+
+(text-colour: (hsl: 120, 1, 0.7))[
+**晶体管评级：★★★ 优秀**
+材料：(print: $material_choice) | 纯度等级：(print: $purity_level) | 增益：100倍 | 漏电：&lt;1μA
+]
+
+(goto: &quot;1960-成功&quot;)
+]
+
+(if: _quality is 2)[
+
+示波器上的波形有些不稳......但确实在放大。
+
+输入信号被放大了大约**三十倍**。不算完美，但——能用。
+
+**研究员**（松了口气）：
+&quot;没有原来的那个好......但能工作。增益30倍，漏电偏高。作为原型机......够了。&quot;
+
+(text-colour: (hsl: 45, 1, 0.7))[
+**晶体管评级：★★☆ 合格**
+材料：(print: $material_choice) | 纯度等级：(print: $purity_level) | 增益：30倍 | 漏电：偏高
+]
+
+(goto: &quot;1960-成功&quot;)
+]
+
+(if: _quality &lt; 2)[
+
+示波器上的波形一片混乱。输出信号比输入还弱——晶体管在漏电，根本无法正常工作。
+
+**研究员**（沉默了很久）：
+&quot;......不行。漏电太大了。材料纯度不够。&quot;
+
+(text-colour: (hsl: 0, 0.8, 0.6))[
+**晶体管评级：★☆☆ 不合格**
+材料：(print: $material_choice) | 纯度等级：(print: $purity_level) | 增益：&lt;1 | 漏电：严重
+]
+
+**A.M.P.**：
+&quot;别灰心，$player_name。材料纯度不够——下次选择更好的提纯方案。让我把你回溯到选材料那一步。&quot;
+
+(text-style: &quot;fidget&quot;)[⏪ 时间回溯......]
+
+[[重新选择材料-&gt;1960-选材料]]
+]
+</tw-passagedata><tw-passagedata pid="62" name="1960-成功" tags="" position="2975,1500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(10,20,30)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 10, 20, 30), 1, (rgb: 20, 40, 55))))
+(enchant: ?page, (text-colour: (hsl: 195, 0.8, 0.85)))
+(set: $innovation_points to it + 1)}
+
+(text-style: &quot;fidget&quot;)[✅ 时间线节点修复完成：1960 · 晶体管原型修复]
+
+研究员把新晶体管锁进了保险柜。这一次，他用了三层减震包装。
+
+**A.M.P.**：
+&quot;$player_name，你知道你手里那个比指甲盖还小的东西意味着什么吗？&quot;
+
+&quot;从这一刻起，电气工程分裂成了两条路：**强电**继续管发电输电，**弱电**——也就是电子工程——开始管信息。&quot;
+
+&quot;这个晶体管会变成集成电路。集成电路会变成微处理器。微处理器会变成你2080年用的所有东西的心脏。&quot;
+
+---
+
+**📖 知识档案已更新：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**晶体管的意义**：
+
+电子管 → 晶体管，不只是&quot;变小了&quot;。这是从真空到固体的跃迁，从&quot;热&quot;到&quot;冷&quot;的革命：
+- 电子管：需要加热灯丝，功耗大，寿命短，体积大
+- 晶体管：室温工作，功耗低万倍，寿命长万倍，可以做到微米级
+
+**摩尔定律的起点**：
+晶体管发明后不到十年，集成电路诞生——把成百上千个晶体管刻在一块硅片上。之后每18个月，同样面积上能塞进去的晶体管数量翻一倍。
+
+**从&quot;强电&quot;到&quot;弱电&quot;**：
+- 1752-1888：强电时代——驯服电力，照亮城市
+- 1960至今：弱电时代——用微弱的电信号处理信息，连接世界
+
+(if: $material_choice is &quot;silicon&quot;)[
+你选择了硅——历史上正确的方向。硅最终取代了锗，成为整个信息时代的基石。&quot;硅谷&quot;因此得名。
+]
+(if: $material_choice is &quot;germanium&quot;)[
+你选择了锗——历史上的第一代材料。虽然后来被硅取代，但早期的晶体管收音机、助听器都是锗晶体管的功劳。你的选择保住了历史的原始轨迹。
+]
+]
+
+---
+
+**A.M.P.**：
+&quot;最后一站了，$player_name。**2024年**——你自己的时代附近。智能电网、新能源、AI芯片......电气工程的过去和未来在这里汇合。&quot;
+
+&quot;但你之前的每一个选择——交流电还是直流电、锗还是硅——都改变了这个未来的模样。&quot;
+
+&quot;准备好面对你自己创造的世界了吗？&quot;
+
+[[启动时空跳跃：2024年-&gt;节点5-2024]]
+</tw-passagedata><tw-passagedata pid="63" name="节点5-2024" tags="" position="2975,1650" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,5,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 15), 1, (rgb: 15, 15, 35))))
+(enchant: ?page, (text-colour: white))}
+
+(text-style: &quot;rumble&quot;)[时空跳跃完成。]
+
+你的视野从白光中恢复。
+
+这一次没有异味，没有泥土，没有化学药品。
+
+空气很干净。太干净了——像被过滤过的。
+
+你站在一座城市的天台上。四周是摩天大楼的玻璃幕墙，反射着夕阳的橘红色光芒。但这座城市和你记忆中的不太一样——
+
+
+**[ 第五章：智能电网的悖论 · 即将开始 ]**
+
+(text-colour: gray)[（第四章结束）]
+[[第五章-&gt;2024]]</tw-passagedata><tw-passagedata pid="64" name="2024" tags="" position="3550,250" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,5,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 15), 1, (rgb: 15, 15, 35))))
+(enchant: ?page, (text-colour: (hsl: 220, 0.4, 0.85)))
+(set: $current_year to 2024)
+(set: $final_choice to &quot;none&quot;)
+(set: $grid_solution to &quot;none&quot;)}
+
+(if: $dc_dominant is true)[
+这座城市和你想象的不一样。没有高压输电塔——取而代之的是每栋建筑屋顶密密麻麻的太阳能板和小型风力发电机。街道两侧每隔几百米就有一个箱体大小的微型发电站，上面印着&quot;社区直流电网 · 第1247号节点&quot;。
+
+**A.M.P.**：
+&quot;因为你在1888年选择了直流电，交流电的推广被延迟了几十年。这条时间线走出了一条不同的路——**去中心化微电网**。没有大型电站，每个社区自己发电、自己用电。&quot;
+
+&quot;好处是韧性强——一个节点坏了不影响别的。坏处是——&quot;
+
+远处天际线上，一片区域的灯光突然熄灭了。几秒后又亮起来，但明显比周围暗。
+
+&quot;——储能不够。没有大电网做后备，一片云飘过来遮住太阳，那个社区就得靠电池撑着。电池不够就限电。&quot;
+]
+
+(if: $dc_dominant is false)[
+远处的地平线上，巨大的高压输电塔像钢铁巨人一样列队延伸到天际。一座核电站的冷却塔在夕阳中吐出白色蒸汽。整座城市灯火通明——交流电网覆盖了一切。
+
+**A.M.P.**：
+&quot;标准历史线——交流电主导的集中式大电网。一座发电站供应整座城市。高效、稳定、经济。&quot;
+
+&quot;但也有问题——&quot;
+
+你的目光被天台边缘的一个大屏幕吸引。上面跳动着红色的数字：
+
+&gt;**全国电网负荷：94.7%**
+&gt;**峰值预警：预计今晚20:00突破安全阈值**
+
+&quot;——集中式电网一旦过载，就是大面积停电。2003年北美大停电，五千万人断电三十个小时。一棵树碰到了高压线，引发级联故障，整个东北部电网崩溃。&quot;
+]
+
+[[走进大楼-&gt;2024-控制中心]]
+</tw-passagedata><tw-passagedata pid="65" name="2024-控制中心" tags="" position="3550,375" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,5,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 15), 1, (rgb: 15, 15, 35))))
+(enchant: ?page, (text-colour: (hsl: 220, 0.4, 0.85)))}
+
+你乘电梯下到大楼的地下层。
+
+门开了——你走进了一个巨大的圆形房间。
+
+四面墙壁都是屏幕。屏幕上显示着一张巨大的网络图——无数个节点用线连在一起，像一个发光的蜘蛛网。有的节点是绿色的（正常），有的是黄色的（负荷偏高），有少数是红色的（接近过载）。
+
+房间中央站着一个人——短发，穿着深蓝色的制服，背对着你。她正在对着全息面板快速操作。
+
+**工程师**（头也不回）：
+&quot;你是总部派来的支援？快过来。我们有大麻烦。&quot;
+
+她转过身来。胸牌上写着：
+
+&gt;**林若萱 · 智能电网调度中心 · 高级工程师**
+
+**林工**：
+&quot;我解释一下情况——&quot;
+
+(if: $dc_dominant is true)[
+&quot;今天下午四点开始，西区的光伏发电量骤降——云层遮挡。八个社区微电网的储能电池只够撑两个小时。现在已经过了一个半小时了。&quot;
+
+&quot;如果我们不在三十分钟内找到解决方案，西区六万户居民就要断电。冬天。暖气也是电的。&quot;
+]
+
+(if: $dc_dominant is false)[
+&quot;今天是入夏以来最热的一天。全市空调全开，电网负荷创了历史新高。两座火电厂已经满负荷运转，核电站也在极限输出。&quot;
+
+&quot;如果晚高峰再来一波用电冲击——变压器过热，保护装置跳闸，级联故障，大面积停电。上次发生这种事，整座城市黑了十二个小时。&quot;
+]
+
+**A.M.P.**：
+&quot;$player_name，这就是最后一个断裂点。不是某个发明被破坏了——而是你之前所有选择累积出的未来，正面临一场危机。&quot;
+
+&quot;你需要帮林工解决这个问题。&quot;
+
+[[了解电网现状-&gt;2024-电网分析]]
+</tw-passagedata><tw-passagedata pid="66" name="2024-电网分析" tags="" position="3550,500" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,5,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 15), 1, (rgb: 15, 15, 35))))
+(enchant: ?page, (text-colour: (hsl: 220, 0.4, 0.85)))}
+
+林工在全息面板上调出了电网的实时数据。
+
+(if: $safety_first is true)[
+**A.M.P.**（安全分析模式）：
+&quot;你的手套接入了电网监控系统。我把数据翻译成你能懂的语言。&quot;
+
+&gt;**📊 当前电网状态：**
+&gt;发电端总出力：48.2 GW
+&gt;用电端总负荷：47.8 GW
+&gt;备用容量：0.4 GW（正常应保持 3 GW 以上）
+&gt;最脆弱节点：西区 3 号变电站（负荷率 97%）
+&gt;预计崩溃时间：约 35 分钟
+]
+
+(if: $safety_first is false)[
+**A.M.P.**（技术分析模式）：
+&quot;你的线圈接入了电网的电磁态势感知系统。全网的功率流动一目了然。&quot;
+
+&gt;**📊 当前电网状态：**
+&gt;频率：49.82 Hz（正常50Hz，低于49.5Hz触发自动切负荷）
+&gt;电压偏差：-3.2%（超过-5%设备开始异常）
+&gt;潮流瓶颈：北区→西区输电通道已满载
+&gt;谐波畸变率：6.7%（超标，光伏逆变器太多）
+]
+
+**林工**：
+&quot;简单说——电不够用了。我们有三个选项，但每个都有代价。你来帮我选。&quot;
+
+---
+
+(if: $dc_dominant is true)[
+
+**方案A：紧急从邻市购电**
+
+&gt;通过仅有的两条城际直流输电线向邻市买电。
+&gt;问题：直流线容量有限，最多补充 0.5 GW。杯水车薪。
+
+**方案B：启动需求侧响应——让用户主动减少用电**
+
+&gt;通过智能电表远程控制，把非关键负荷（路灯亮度、商场空调、电动车充电）降到最低。
+&gt;问题：居民会不满。上次这么做被投诉了三千多件。
+
+**方案C：用电动汽车的电池反向供电（V2G）**
+
+&gt;西区有两万辆电动汽车停在充电桩上。如果让它们的电池反向放电回电网——理论上能补充 1.2 GW。
+&gt;问题：车主没同意过这种操作。法律灰区。而且会加速电池老化。
+
+]
+
+(if: $dc_dominant is false)[
+
+**方案A：紧急启动抽水蓄能电站**
+
+&gt;山上有一座蓄能电站——白天用多余的电把水抽到高处，晚上放水发电。
+&gt;问题：水库只有 60% 水位，最多撑两个小时。
+
+**方案B：有序拉闸限电——切掉非关键区域的供电**
+
+&gt;按预案切掉工业区和商业区的部分供电，保住居民区。
+&gt;问题：工厂停产损失巨大。上次拉闸一家芯片厂报废了整批晶圆，损失两千万。
+
+**方案C：向全市发送节电预警，请求自愿降低用电**
+
+&gt;通过手机推送、智能家居系统自动调低空调温度、关闭非必要照明。
+&gt;问题：自愿响应率历史上只有 23%。可能不够。
+
+]
+
+(link: &quot;选方案A&quot;)[
+  (set: $grid_solution to &quot;A&quot;)
+  (goto: &quot;2024-方案执行&quot;)
+]
+
+(link: &quot;选方案B&quot;)[
+  (set: $grid_solution to &quot;B&quot;)
+  (goto: &quot;2024-方案执行&quot;)
+]
+
+(link: &quot;选方案C&quot;)[
+  (set: $grid_solution to &quot;C&quot;)
+  (goto: &quot;2024-方案执行&quot;)
+]
+</tw-passagedata><tw-passagedata pid="67" name="2024-方案执行" tags="" position="3550,625" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,5,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 5, 15), 1, (rgb: 15, 15, 35))))
+(enchant: ?page, (text-colour: (hsl: 220, 0.4, 0.85)))}
+
+林工点头，开始在面板上操作。
+
+(if: $dc_dominant is true)[
+
+(if: $grid_solution is &quot;A&quot;)[
+两条城际直流线满负荷运转。输电量从 0.1 GW 爬升到 0.5 GW——
+
+但西区的缺口是 1.8 GW。
+
+**林工**（摇头）：
+&quot;不够。直流线的容量就这么大。如果当年建了交流高压输电网，一条线就能送 5 GW......&quot;
+
+**A.M.P.**：
+&quot;$player_name，你1888年的选择在这里显现了后果。不过——0.5 GW 争取了一些时间。我们还需要配合其他手段。&quot;
+
+你们最终同时启动了方案B和C作为补充——降低非关键负荷，并征用了一万辆电动车的电池。勉强撑过了这次危机。
+]
+
+(if: $grid_solution is &quot;B&quot;)[
+智能电表开始远程操作——路灯亮度降到30%，商场空调从22°C调到28°C，电动车充电全部暂停。
+
+西区的负荷下降了 0.8 GW。
+
+**林工**：
+&quot;有效。但我的手机已经开始响了。&quot;
+
+她给你看屏幕——投诉电话蜂拥而入。&quot;凭什么动我家空调？&quot;&quot;我的车急着用！&quot;&quot;路灯暗得看不见路！&quot;
+
+**A.M.P.**：
+&quot;技术上成功了，社会上失败了。这就是智能电网的悖论——技术可以做到的事，不一定是人们愿意接受的事。&quot;
+]
+
+(if: $grid_solution is &quot;C&quot;)[
+充电桩的逆变器纷纷切换到放电模式。两万辆电动车的电池开始向电网输送电力——
+
+1.2 GW 的电力涌入微电网。西区的红色节点一个接一个变绿。
+
+**林工**（松了口气）：
+&quot;够了......暂时够了。&quot;
+
+但她的表情很快又严肃起来：
+&quot;明天车主们发现自己的车只剩 20% 电量，而且电池保修条款不覆盖V2G损耗——我们得给他们一个说法。&quot;
+
+**A.M.P.**：
+&quot;技术解决了眼前的问题，但创造了新的问题。V2G 需要一套完整的利益分配机制——补偿车主、保险覆盖电池损耗、用户授权协议。技术从来不是终点，$player_name。&quot;
+]
+
+]
+
+(if: $dc_dominant is false)[
+
+(if: $grid_solution is &quot;A&quot;)[
+山上的蓄能电站闸门打开。水从 200 米高处冲下，驱动涡轮机组全速运转。
+
+1.5 GW 的电力注入电网。频率从 49.82 Hz 回升到 49.95 Hz。
+
+**林工**（盯着频率表）：
+&quot;稳住了。但水库只有 60% 水位——最多撑两个小时。两小时后如果负荷还没降下来......&quot;
+
+**A.M.P.**：
+&quot;抽水蓄能——用势能存储电能。原理和200年前一样简单：水往高处抽，需要时放下来发电。它是目前最成熟的大规模储能技术。但容量有限。&quot;
+
+两个小时后，随着夜间气温下降，空调负荷终于回落。你们险险过关。
+]
+
+(if: $grid_solution is &quot;B&quot;)[
+调度指令发出。工业区和商业区的开关依次跳开——
+
+灯光一片片熄灭。
+
+**林工**（声音很平静，但手指在发抖）：
+&quot;居民区保住了。但商业区......&quot;
+
+她调出经济损失估算：
+
+&gt;工业停产损失：约 4200 万元
+&gt;商业区营业中断：约 1800 万元
+&gt;一家半导体工厂晶圆报废：约 2300 万元
+
+&quot;每次拉闸我都觉得自己在签一份赔偿单。但比起全城停电——这是损失最小的选择。&quot;
+
+**A.M.P.**：
+&quot;有序拉闸——牺牲局部保全整体。不优雅，但有效。这就是电力调度员每天面对的现实：**在没有好选择的时候，选最不坏的那个。**&quot;
+]
+
+(if: $grid_solution is &quot;C&quot;)[
+全市六百万部手机同时收到推送：
+
+&gt;**⚡ 电网峰值预警 ⚡**
+&gt;当前电网负荷接近极限。请您配合节电：
+&gt;- 空调调高2°C
+&gt;- 关闭非必要照明
+&gt;- 延迟使用大功率电器
+
+智能家居系统自动执行——愿意授权的家庭空调温度上调，灯光变暗。
+
+十分钟过去。负荷下降了......0.6 GW。
+
+**林工**：
+&quot;响应率 28%。比历史平均高了五个百分点。但——还不够。缺口还有 0.8 GW。&quot;
+
+她咬了咬牙，补充启动了抽水蓄能电站。
+
+&quot;自愿响应永远不可能百分百。但它的价值不只是那 0.6 GW——它让市民参与到了电网的运行中。长远来看，这比任何技术方案都重要。&quot;
+
+**A.M.P.**：
+&quot;你选择了最温和的方案。效果有限，但赢得了人心。工程不只是技术，$player_name。它关乎人。&quot;
+(set: $ethics_score to it + 10)
+]
+
+]
+
+---
+
+不管你选了哪个方案，危机最终被化解了。控制中心的屏幕上，红色节点逐渐变回绿色。
+
+林工靠在椅背上，长长地吐了口气。
+
+**林工**：
+&quot;谢谢你。不管你是谁、从哪来的。&quot;
+
+她看了一眼你身上的装备——手套或线圈——露出了一个疑惑但友善的微笑。
+
+&quot;你要是有空，我还有一百个问题想问你。&quot;
+
+[[走上天台-&gt;2024-终极抉择]]
+</tw-passagedata><tw-passagedata pid="68" name="2024-终极抉择" tags="" position="3550,750" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,3,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 3, 15), 1, (rgb: 20, 10, 40))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.9)))}
+
+你回到天台。
+
+太阳已经落山了。城市的灯光在脚下铺展开来，像一张巨大的电路板——每一盏灯都是一个节点，每一条街道都是一根导线。
+
+从1752年费城的雷暴，到2024年的智能电网。
+
+你看过富兰克林的火花，帮法拉第找回了笔记，在电流战争中做了选择，亲手造出了一只晶体管。
+
+272年的电气工程史，浓缩在你穿越的这几个小时里。
+
+**A.M.P.**（语气比平时安静得多）：
+&quot;$player_name，时间线已经全部修复。你可以回去了。&quot;
+
+&quot;但在回去之前......有一件事我想问你。&quot;
+
+&quot;你现在拥有一个特权：**向过去发送一条警告信息。**&quot;
+
+&quot;你可以选择一个时间节点，发送一句话。那些历史人物会收到——但他们是否听从，是未知的。&quot;
+
+&quot;或者——你什么都不发。让历史保持原样。因为你现在已经知道了——&quot;
+
+他停顿了一下。
+
+&quot;**现有的技术路径，是无数次妥协和权衡的最优解。**每一次&#39;失败&#39;的选择，都在另一个维度上成就了别的东西。&quot;
+
+---
+
+(link: &quot;📨 发送警告信息&quot;)[(goto: &quot;2024-发送信息&quot;)]
+
+(link: &quot;🔇 什么都不发——尊重历史的每一次选择&quot;)[(set: $final_choice to &quot;respect&quot;)(goto: &quot;终章&quot;)]
+
+</tw-passagedata><tw-passagedata pid="69" name="2024-信息回响" tags="" position="3700,850" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,3,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 3, 15), 1, (rgb: 20, 10, 40))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.9)))}
+
+信息发出了。
+
+你看着全息面板上那条信息变成一道光线，划过时间线的图谱，飞向某个遥远的节点。
+
+(if: $final_choice is &quot;franklin&quot;)[
+1752年的费城。光线落在一个雨夜。
+
+你似乎看到——富兰克林在放风筝之前，多犹豫了一秒。然后他把那截干丝带系得更紧了一些。
+
+**A.M.P.**：
+&quot;也许他本来就会那样做。也许是你的信息提醒了他。我们永远不会知道。但——避雷针的发明没有变。&quot;
+]
+
+(if: $final_choice is &quot;faraday&quot;)[
+1831年的伦敦。光线落在一间地下实验室。
+
+你似乎看到——法拉第在发现笔记被撕走后，没有像其他人那样去找院长理论。他坐下来，重新写了一遍。因为他知道——实验步骤在他脑子里。
+
+**A.M.P.**：
+&quot;法拉第不需要你的鼓励。他靠的是对自然的纯粹好奇心。但也许——也许你的信息让他笑了一下。在那个艰难的早晨。&quot;
+]
+
+(if: $final_choice is &quot;tesla&quot;)[
+1888年的芝加哥。光线落在一片工地上。
+
+你似乎看到——特斯拉站在暴雨中，看着还没完工的世博会建筑，嘴角浮现一丝微笑。他从口袋里掏出一张皱巴巴的草图——交流发电机的设计图——把它叠好，放回胸口的口袋里。
+
+**A.M.P.**：
+&quot;特斯拉不需要知道结果。他相信交流电，不是因为它会胜出——而是因为它是对的。这就是工程师和商人的区别。&quot;
+]
+
+(if: $final_choice is &quot;everyone&quot;)[
+2024年。光线没有飞向过去——它散开了，像烟花一样在城市上空绽放。
+
+六百万部手机同时收到了一条匿名推送：
+
+&quot;**每一度电，都走过了272年的路。珍惜。**&quot;
+
+**A.M.P.**：
+&quot;不知道有多少人会真的看到这条消息。但有时候，改变世界的不是大发明——而是一个小小的提醒。&quot;
+(set: $ethics_score to it + 5)
+]
+
+---
+
+一阵寂静。
+
+然后，A.M.P. 轻声说：
+
+&quot;该回去了，$player_name。&quot;
+
+[[返回2080年-&gt;终章]]
+</tw-passagedata><tw-passagedata pid="70" name="终章" tags="" position="3700,975" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
+(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))}
+
+(text-style: &quot;rumble&quot;)[时空跳跃完成。回到2080年。]
+
+你回到了时空工程局的控制中心。
+
+屏幕上，「电气工程」时间线从一片碎裂的红色，恢复成了完整的绿色光带。五个节点依次亮起：
+
+(text-colour: (hsl: 50, 1, 0.7))[
+1752 ⚡ → 1831 🧲 → 1888 ⚡ → 1960 💎 → 2024 🌐
+]
+
+**A.M.P.**：
+&quot;时间线修复完毕。所有节点恢复正常。&quot;
+
+&quot;$player_name，在你走之前——系统生成了一份关于你的报告。&quot;
+
+---
+
+(text-style: &quot;fidget&quot;)[📋 正在生成时空修复师评估报告......]
+
+[[查看报告-&gt;报告]]
+</tw-passagedata><tw-passagedata pid="71" name="报告" tags="" position="3700,1100" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
+(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))}
+
+&gt;**时空工程局 · 修复师评估报告**
+&gt;**编号**：#2080-0315-07
+&gt;**修复师**：$player_name
+&gt;**工具包**：(if: $tool_choice is &quot;gloves&quot;)[绝缘手套（保守型）](else:)[超导线圈（激进型）]
+
+---
+
+**📊 任务数据：**
+
+&gt;修复节点数：5 / 5
+&gt;技术创新分：$innovation_points
+&gt;伦理评估分：$ethics_score
+
+---
+
+**📝 关键决策回顾：**
+
+&gt;**1752 · 费城**：(if: $wire_choice is &quot;copper&quot;)[选用铜线——最佳导体，大胆](if: $wire_choice is &quot;iron&quot;)[选用铁丝——结实但笨重](if: $wire_choice is &quot;rope&quot;)[选用湿麻绳——最接近原始实验设计]
+&gt;**1831 · 伦敦**：(if: $notebook_correct is true)[一次拼对笔记——理解力出色](else:)[经过修正后拼对——在错误中学习]
+&gt;**1888 · 芝加哥**：(if: $dc_dominant is true)[选择直流电——改变了历史走向](else:)[选择交流电——维护了正常时间线]
+&gt;**1960 · 贝尔实验室**：(if: $material_choice is &quot;silicon&quot;)[选用硅——看准了未来方向](else:)[选用锗——尊重历史原始路径]
+&gt;**2024 · 智能电网**：(if: $grid_solution is &quot;A&quot;)[选择外部补充方案](if: $grid_solution is &quot;B&quot;)[选择主动限制方案](if: $grid_solution is &quot;C&quot;)[选择用户参与方案]
+
+---
+
+{
+(set: _type to &quot;balanced&quot;)
+
+(if: $safety_first is true and $dc_dominant is false)[
+  (set: _type to &quot;conservative&quot;)
+]
+
+(if: $safety_first is false and $dc_dominant is false)[
+  (set: _type to &quot;radical&quot;)
+]
+
+(if: $safety_first is true and $dc_dominant is true)[
+  (set: _type to &quot;guardian&quot;)
+]
+
+(if: $safety_first is false and $dc_dominant is true)[
+  (set: _type to &quot;maverick&quot;)
+]
+
+(if: _type is &quot;conservative&quot;)[
+**🛡️ 你的工程师类型：稳健派**
+
+&quot;你重视安全标准，遵循验证过的技术路线。在电流战争中你选择了正统的交流电，在实验室你戴着绝缘手套。你不是最耀眼的工程师——但你是最可靠的那个。整个行业的安全标准，就是你这样的人建起来的。&quot;
+]
+
+(if: _type is &quot;radical&quot;)[
+**⚡ 你的工程师类型：突破派**
+
+&quot;你追求技术极限，敢于冒险。超导线圈在你手里不是工具而是武器。你选择了交流电的正统路线，但做出的选择总是最激进的那个。特斯拉会喜欢你——你们是同一类人。&quot;
+]
+
+(if: _type is &quot;guardian&quot;)[
+**🏛️ 你的工程师类型：守护派**
+
+&quot;安全第一，并且敢于逆流而行。你选了绝缘手套，又选了直流电——你不在乎主流怎么想，你在乎人们是否安全。你创造了一条与众不同的时间线。也许不是效率最高的，但一定是最安全的。&quot;
+]
+
+(if: _type is &quot;maverick&quot;)[
+**🔮 你的工程师类型：独行派**
+
+&quot;你拿着超导线圈选了直流电——这意味着你既追求技术突破，又敢于质疑主流。你是最不可预测的工程师类型。你创造的时间线充满惊喜——有些惊喜是好的，有些......需要后人来收拾。但没有你这样的人，技术永远不会跳出舒适区。&quot;
+]
+
+(if: _type is &quot;balanced&quot;)[
+**⚖️ 你的工程师类型：平衡者**
+
+&quot;你在安全和创新之间找到了自己的平衡点。你不盲从也不冒进。在每一个节点上，你都认真权衡了利弊。这就是真正的工程思维——不是追求最优解，而是在约束条件下寻找最佳折中。&quot;
+]
+}
+
+---
+
+[[继续-&gt;尾声]]
+</tw-passagedata><tw-passagedata pid="72" name="尾声" tags="" position="3700,1225" size="100,100">{&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;black&#39;)&lt;/script&gt;
+(enchant: ?page, (background: black))
+(enchant: ?page, (text-colour: (hsl: 120, 1, 0.6)))}
+
+**📖 知识档案 · 最终回顾：**
+
+(text-colour: (hsl: 50, 1, 0.7))[
+**电气工程272年：一条时间线的旅程**
+
+**1752 · 静电迷雾**
+富兰克林证明雷电与静电同质 → 避雷针 → 人类第一次驯服天空中的电
+核心概念：导体、绝缘体、接地、尖端放电
+
+**1831 · 磁场的低语**
+法拉第发现电磁感应 → 发电机、变压器的原理基础
+核心概念：变化的磁场产生电流、磁力线、法拉第定律
+
+**1888 · 电流战争**
+交流电 vs 直流电 → 工程权衡的经典案例
+核心概念：变压器升降压、远距离输电、安全标准
+
+**1960 · 硅基革命**
+晶体管取代电子管 → 从&quot;强电&quot;跨入&quot;弱电&quot;时代
+核心概念：半导体、掺杂、PN结、集成电路
+
+**2024 · 智能电网**
+所有历史选择的汇聚 → 现代电力系统的挑战与未来
+核心概念：电网调度、储能、需求响应、能源转型
+]
+
+---
+
+**A.M.P.**（最后一次开口）：
+&quot;$player_name，我有一个秘密想告诉你。&quot;
+
+&quot;我——A.M.P.——也是一个晶体管。准确地说，是几十亿个晶体管。运行在一块硅芯片上。用交流电供电。通过光纤——也就是电磁波——和你通讯。&quot;
+
+&quot;你刚才修复的那条时间线，也是我自己的历史。&quot;
+
+&quot;没有富兰克林的火花，没有法拉第的线圈，没有特斯拉的交流电，没有贝尔实验室的晶体管——就没有我。&quot;
+
+&quot;所以——谢谢你，$player_name。&quot;
+
+(text-style: &quot;fidget&quot;)[「滋......」]
+
+&quot;这是A.M.P.，时空工程局自动维护协议，签退。&quot;
+
+(text-style: &quot;fidget&quot;)[「......」]
+
+---
+
+(text-colour: (hsl: 120, 1, 0.6))[
+&gt; SYSTEM STATUS: ALL TIMELINES NOMINAL
+&gt; OPERATOR: $player_name
+&gt; SESSION COMPLETE
+&gt; 
+&gt; THANK YOU FOR PLAYING
+&gt; **时序修复师：电力纪元**
+]
+
+---
+
+(if: $final_choice is &quot;respect&quot;)[
+(text-colour: (hsl: 270, 0.5, 0.7))[
+🔇 你选择了沉默——尊重历史中每一次不完美的选择。
+也许这才是最深刻的工程智慧：理解现状不是偶然，而是无数次权衡的结果。
+]
+]
+
+(if: $final_choice is &quot;franklin&quot; or $final_choice is &quot;faraday&quot; or $final_choice is &quot;tesla&quot; or $final_choice is &quot;everyone&quot;)[
+(text-colour: (hsl: 270, 0.5, 0.7))[
+📨 你选择了发送信息——相信一句话也能改变世界。
+也许它真的改变了什么。也许没有。但重要的是：你试过了。
+]
+]
+
+---
+
+(text-colour: gray)[
+游戏设计：高霁
+知识顾问：A.M.P.
+特别感谢：富兰克林、法拉第、特斯拉、爱迪生、威斯汀豪斯，以及所有让电流继续流动的人。
+
+© 2026 时空工程局
+]
+</tw-passagedata><tw-passagedata pid="73" name="2024-发送信息" tags="" position="3700,700" size="100,100">&lt;script&gt;document.documentElement.style.setProperty(&#39;--page-bg&#39;, &#39;rgb(5,3,15)&#39;)&lt;/script&gt;
+(enchant: ?page, (background: (gradient: 0, 0, (rgb: 5, 3, 15), 1, (rgb: 20, 10, 40))))
+(enchant: ?page, (text-colour: (hsl: 270, 0.3, 0.9)))
+
+**A.M.P.**：
+&quot;你想把信息发给谁？&quot;
+
+---
+
+(link: &quot;📨 发给1752年的富兰克林：&#39;请注意安全&#39;&quot;)[
+  (set: $final_choice to &quot;franklin&quot;)
+  (goto: &quot;2024-信息回响&quot;)
+]
+
+(link: &quot;📨 发给1831年的法拉第：&#39;你的发现会改变世界，不要放弃&#39;&quot;)[
+  (set: $final_choice to &quot;faraday&quot;)
+  (goto: &quot;2024-信息回响&quot;)
+]
+
+(link: &quot;📨 发给1888年的特斯拉：&#39;交流电会胜出，坚持下去&#39;&quot;)[
+  (set: $final_choice to &quot;tesla&quot;)
+  (goto: &quot;2024-信息回响&quot;)
+]
+
+(link: &quot;📨 发给2024年的所有人：&#39;珍惜每一度电&#39;&quot;)[
+  (set: $final_choice to &quot;everyone&quot;)
+  (goto: &quot;2024-信息回响&quot;)
+]
 </tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
